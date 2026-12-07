@@ -90,7 +90,15 @@ def get_predefined_kernels():
         "Laplaciano": np.array([[0, -1, 0], [-1, 4, -1], [0, -1, 0]]),
         "Enfoque": np.array([[0, -1, 0], [-1, 5, -1], [0, -1, 0]]),
         "Relieve": np.array([[-2, -1, 0], [-1, 1, 1], [0, 1, 2]]),
-        "Desenfoque Gaussiano": np.array([[1, 2, 1], [2, 4, 2], [1, 2, 1]]) / 16
+        "Desenfoque Gaussiano": np.array([[1, 2, 1], [2, 4, 2], [1, 2, 1]]) / 16,
+        "Acentuación fuerte (personal)": np.array([[-1, -1, -1], [-1, 9, -1], [-1, -1, -1]]),
+        "Desenfoque diagonal (personal)": np.array([
+            [1, 0, 0, 0, 0],
+            [0, 1, 0, 0, 0],
+            [0, 0, 1, 0, 0],
+            [0, 0, 0, 1, 0],
+            [0, 0, 0, 0, 1]
+        ]) / 5
     }
     return kernels
 
@@ -144,7 +152,7 @@ def main():
             image_array = np.array(image)
             
             st.subheader("Imagen Original")
-            st.image(image, caption="Imagen cargada", use_column_width=True)
+            st.image(image, caption="Imagen cargada", width="stretch")
             
             st.write(f"Dimensiones: {image_array.shape}")
     
@@ -197,25 +205,25 @@ def main():
                     
                     with col1:
                         st.subheader("Original")
-                        st.image(image_array, caption="Imagen original", use_column_width=True)
+                        st.image(image_array, caption="Imagen original", width="stretch")
                     
                     with col2:
                         st.subheader("Escala de grises")
-                        st.image(processed_image, caption="Imagen en escala de grises", use_column_width=True)
+                        st.image(processed_image, caption="Imagen en escala de grises", width="stretch")
                     
                     with col3:
                         st.subheader("Convolución aplicada")
-                        st.image(convolved_image, caption="Resultado de la convolución", use_column_width=True)
+                        st.image(convolved_image, caption="Resultado de la convolución", width="stretch")
                 else:
                     col1, col2 = st.columns(2)
                     
                     with col1:
                         st.subheader("Original")
-                        st.image(image_array, caption="Imagen original", use_column_width=True)
+                        st.image(image_array, caption="Imagen original", width="stretch")
                     
                     with col2:
                         st.subheader("Convolución aplicada")
-                        st.image(convolved_image, caption="Resultado de la convolución en color", use_column_width=True)
+                        st.image(convolved_image, caption="Resultado de la convolución en color", width="stretch")
                 
                 # Estadísticas del resultado
                 st.subheader("Estadísticas del resultado")
